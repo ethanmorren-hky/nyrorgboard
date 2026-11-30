@@ -146,7 +146,7 @@ function mateList(p){
   const grp=(lab,l)=>l&&l.length?`<div class="pc-mates"><span class="pc-bio">${lab}</span>${l.map(x=>`<span class="pc-mate" title="${x[1]} min together at 5v5 · goals ${x[2]}-${x[3]} · shot attempts ${x[4]}-${x[5]}"><button class="pc-mlink" data-mate="${x[0]}">${nm(x[0])}</button> ${Math.round(x[1])}m</span>`).join('')}</div>`:'';
   const rows=[...(m.F||[]),...(m.D||[])];
   return `<div class="pc-sec"><b>Most used linemates</b>${g==='F'?grp('Forwards',m.F)+grp('D',m.D):grp('Partners',m.D)+grp('Forwards',m.F)}
-    <div class="pc-note">5v5 minutes together this season, ${m.g} of his games counted${LN.skipped?` (league-wide, ${LN.skipped} of ${LN.games+LN.skipped} games skipped: no NHL shift data)`:''}. Shifts: NHL.com.</div>`+
+    <div class="pc-note">5v5 minutes together this season, ${m.g} of his games counted${LN.skipped?` (league-wide, ${LN.skipped} of ${LN.games+LN.skipped} games skipped: no NHL shift data)`:''}. Shifts: NHL.com shift charts and game reports.</div>`+
     (window.nyrNumsHTML?nyrNumsHTML('card-mates',[['Teammate'],['5v5 min','r'],['GF-GA','r'],['CF%','r']],rows.map(x=>[nmr(x[0]),x[1],`${x[2]}-${x[3]}`,cf(x[4],x[5])]),'Show the numbers (linemates)'):'')+`</div>`;
 }
 /* RD-011c: last 10 games this season as bars, season average as a dashed line, Hot/Cold against his usual level */
